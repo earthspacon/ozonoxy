@@ -5,6 +5,7 @@ import { Layout } from '@/widgets/layout'
 import { getArticleBySlug } from '@/shared/config/articles-data'
 import { getArticleNamespace, NAMESPACES } from '@/shared/config/tolgee'
 import { useIsLangInRoute, useLang } from '@/shared/lib/lang'
+import { AppLink } from '@/shared/ui/app-link'
 import {
   ArticleContainer,
   ArticleContent,
@@ -114,6 +115,17 @@ export function OzonePoultryFarmingPage({ staticData }: { staticData: TolgeeStat
           <ArticleSection title={t('body.conclusionTitle', { ns: ARTICLE_NS })}>
             <HighlightBox variant="success">
               <Paragraph>{t('body.conclusion', { ns: ARTICLE_NS })}</Paragraph>
+            </HighlightBox>
+          </ArticleSection>
+
+          <ArticleSection title={t('body.relatedTitle', { ns: ARTICLE_NS })}>
+            <Paragraph>{t('body.relatedText', { ns: ARTICLE_NS })}</Paragraph>
+            <HighlightBox variant="info">
+              <AppLink
+                href={hasLangInRoute ? `/${lang}/articles/aqueous-ozone-poultry` : '/articles/aqueous-ozone-poultry'}
+              >
+                {t('body.relatedLink', { ns: ARTICLE_NS })} →
+              </AppLink>
             </HighlightBox>
           </ArticleSection>
 
